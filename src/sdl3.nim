@@ -237,7 +237,7 @@ type
     SDL_ASYNCIO_COMPLETE, SDL_ASYNCIO_FAILURE, SDL_ASYNCIO_CANCELED
   SDL_AsyncIOOutcome* {.bycopy.} = object
     asyncio*: ptr SDL_AsyncIO
-    `type`*: SDL_AsyncIOTaskType
+    typ*: SDL_AsyncIOTaskType
     result*: SDL_AsyncIOResult
     buffer*: pointer
     offset*: uint64
@@ -993,7 +993,7 @@ type
 type
   SDL_Time* = distinct int64
   SDL_PathInfo* {.bycopy.} = object
-    `type`*: SDL_PathType
+    typ*: SDL_PathType
     size*: uint64
     create_time*: SDL_Time
     modify_time*: SDL_Time
@@ -1998,7 +1998,7 @@ type
     props*: SDL_PropertiesID
 
   SDL_GPUTextureCreateInfo* {.bycopy.} = object
-    `type`*: SDL_GPUTextureType
+    typ*: SDL_GPUTextureType
     format*: SDL_GPUTextureFormat
     usage*: SDL_GPUTextureUsageFlags
     width*: uint32
@@ -2753,12 +2753,12 @@ type
     padding*: array[3, uint16]
 
   SDL_VirtualJoystickSensorDesc* {.bycopy.} = object
-    `type`*: SDL_SensorType
+    typ*: SDL_SensorType
     rate*: cfloat
 
   SDL_VirtualJoystickDesc* {.bycopy.} = object
     version*: uint32
-    `type`*: uint16
+    typ*: uint16
     padding*: uint16
     vendor_id*: uint16
     product_id*: uint16
@@ -2884,11 +2884,11 @@ type
     SDL_HAPTIC_EFFECT_PAUSE         = 1'u shl 19  # SDL_HAPTIC_PAUSE
 
   SDL_HapticDirection* {.bycopy.} = object
-    `type`*: uint8
+    typ*: uint8
     dir*: array[3, int32]
 
   SDL_HapticConstant* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     direction*: SDL_HapticDirection
     length*: uint32
     delay*: uint16
@@ -2901,7 +2901,7 @@ type
     fade_level*: uint16
 
   SDL_HapticPeriodic* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     direction*: SDL_HapticDirection
     length*: uint32
     delay*: uint16
@@ -2917,7 +2917,7 @@ type
     fade_level*: uint16
 
   SDL_HapticCondition* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     direction*: SDL_HapticDirection
     length*: uint32
     delay*: uint16
@@ -2931,7 +2931,7 @@ type
     center*: array[3, int16]
 
   SDL_HapticRamp* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     direction*: SDL_HapticDirection
     length*: uint32
     delay*: uint16
@@ -2945,13 +2945,13 @@ type
     fade_level*: uint16
 
   SDL_HapticLeftRight* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     length*: uint32
     large_magnitude*: uint16
     small_magnitude*: uint16
 
   SDL_HapticCustom* {.bycopy.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     direction*: SDL_HapticDirection
     length*: uint32
     delay*: uint16
@@ -2967,7 +2967,7 @@ type
     fade_level*: uint16
 
   SDL_HapticEffect* {.bycopy, union.} = object
-    `type`*: SDL_HapticEffectType
+    typ*: SDL_HapticEffectType
     constant*: SDL_HapticConstant
     periodic*: SDL_HapticPeriodic
     condition*: SDL_HapticCondition
@@ -4732,12 +4732,12 @@ type
     SDL_EVENT_ENUM_PADDING = 0x7FFFFFFF
 
   SDL_CommonEvent* {.bycopy.} = object
-    `type`*: uint32
+    typ*: uint32
     reserved*: uint32
     timestamp*: uint64
 
   SDL_DisplayEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     displayID*: SDL_DisplayID
@@ -4745,7 +4745,7 @@ type
     data2*: int32
 
   SDL_WindowEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4753,7 +4753,7 @@ type
     data2*: int32
 
   SDL_KeyboardDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_KeyboardID
@@ -4766,7 +4766,7 @@ const SDL_EVENT_WINDOW_LAST*   = SDL_EVENT_WINDOW_HDR_STATE_CHANGED
 
 type
   SDL_KeyboardEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4779,7 +4779,7 @@ type
     repeat*: bool
 
   SDL_TextEditingEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4788,7 +4788,7 @@ type
     length*: int32
 
   SDL_TextEditingCandidatesEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4801,20 +4801,20 @@ type
     padding3*: uint8
 
   SDL_TextInputEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
     text*: cstring
 
   SDL_MouseDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_MouseID
 
   SDL_MouseMotionEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4826,7 +4826,7 @@ type
     yrel*: cfloat
 
   SDL_MouseButtonEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4839,7 +4839,7 @@ type
     y*: cfloat
 
   SDL_MouseWheelEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -4851,7 +4851,7 @@ type
     mouse_y*: cfloat
 
   SDL_JoyAxisEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4863,7 +4863,7 @@ type
     padding4*: uint16
 
   SDL_JoyBallEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4875,7 +4875,7 @@ type
     yrel*: int16
 
   SDL_JoyHatEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4885,7 +4885,7 @@ type
     padding2*: uint8
 
   SDL_JoyButtonEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4895,13 +4895,13 @@ type
     padding2*: uint8
 
   SDL_JoyDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
 
   SDL_JoyBatteryEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4909,7 +4909,7 @@ type
     percent*: cint
 
   SDL_GamepadAxisEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4921,7 +4921,7 @@ type
     padding4*: uint16
 
   SDL_GamepadButtonEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4931,13 +4931,13 @@ type
     padding2*: uint8
 
   SDL_GamepadDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
 
   SDL_GamepadTouchpadEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4948,7 +4948,7 @@ type
     pressure*: cfloat
 
   SDL_GamepadSensorEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_JoystickID
@@ -4957,7 +4957,7 @@ type
     sensor_timestamp*: uint64
 
   SDL_AudioDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_AudioDeviceID
@@ -4967,19 +4967,19 @@ type
     padding3*: uint8
 
   SDL_CameraDeviceEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_CameraID
 
   SDL_RenderEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
 
   SDL_TouchFingerEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     touchID*: SDL_TouchID
@@ -4992,14 +4992,14 @@ type
     windowID*: SDL_WindowID
 
   SDL_PenProximityEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
     which*: SDL_PenID
 
   SDL_PenMotionEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5009,7 +5009,7 @@ type
     y*: cfloat
 
   SDL_PenTouchEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5021,7 +5021,7 @@ type
     down*: bool
 
   SDL_PenButtonEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5033,7 +5033,7 @@ type
     down*: bool
 
   SDL_PenAxisEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5045,7 +5045,7 @@ type
     value*: cfloat
 
   SDL_DropEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5055,7 +5055,7 @@ type
     data*: cstring
 
   SDL_ClipboardEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     owner*: bool
@@ -5063,7 +5063,7 @@ type
     mime_types*: cstringArray
 
   SDL_SensorEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
     which*: SDL_SensorID
@@ -5071,12 +5071,12 @@ type
     sensor_timestamp*: uint64
 
   SDL_QuitEvent* {.bycopy.} = object
-    `type`*: SDL_EventType
+    typ*: SDL_EventType
     reserved*: uint32
     timestamp*: uint64
 
   SDL_UserEvent* {.bycopy.} = object
-    `type`*: uint32
+    typ*: uint32
     reserved*: uint32
     timestamp*: uint64
     windowID*: SDL_WindowID
@@ -5085,7 +5085,7 @@ type
     data2*: pointer
 
   SDL_Event* {.bycopy, union.} = object
-    `type`*: SDL_EventType # uint32 from c2nim, for some reason?
+    typ*: SDL_EventType # uint32 from c2nim, for some reason?
     common*: SDL_CommonEvent
     display*: SDL_DisplayEvent
     window*: SDL_WindowEvent
